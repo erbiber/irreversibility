@@ -1,0 +1,13 @@
+﻿Prediction at Oz,Eyes closed,Eyes open
+R1 (n = 60; Holm over the two states),,
+1. OA < 0,"−0.72 (p = .0009), held","+0.40 (p = .0009), failed"
+2. OA becomes less negative when activity above 13 Hz is delayed by 1 s,"−0.72 to +0.01 (p = .0007), held","+0.40 to −0.07 (p = .0007), failed"
+3. Im b < 0,"−0.132 (p = .0001), held","−0.003 (p = .82), failed"
+4. OA in one half correlates with rise share in the other,"ρ = 0.67 (p = .0001), held","ρ = 0.72 (p = .0001), held"
+5. K > 0,"+0.070 (p = .0001), held","+0.011 (p = .012), held"
+6. Sign from the task data orients more than half,"40 of 60 (p = .027), held","20 of 60 (p = .027), failed"
+"7. OA more negative with eyes closed, less so after the delay","−1.12 (p < .0001), +0.08 after the delay, held",
+R2 (Holm over A–C),,
+A. The part of OA that follows activity above 13 Hz is negative (n = 73),"−0.94 (p = .0001), held",
+B. OA more negative with eyes closed (65 pairs),"−0.67 (p = .0009), held",
+C. OA > 0 (n = 70),,"−0.45 (p = .0005), failed"

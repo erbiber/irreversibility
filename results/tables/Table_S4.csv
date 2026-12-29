@@ -1,0 +1,22 @@
+﻿10−3 nats,"R1, Oz","R1, Pz","R2, Oz","R2, Pz"
+Eyes closed: EEG,+1.83,+1.82,+2.22,+1.64
+Eyes closed: reversible copies,+0.57,+0.55,+1.02,+0.95
+Eyes closed: 2f band delayed,+0.62,+0.67,+1.13,+1.01
+Eyes open: EEG,+1.32,+0.88,+1.47,+1.17
+Eyes open: reversible copies,+0.56,+0.52,+1.01,+1.02
+Eyes open: 2f band delayed,+0.81,+0.55,+1.11,+0.97
+Closed − open: EEG,"+0.50 [−0.08, +1.08] (.088)","+0.94 [+0.21, +1.67] (.001)","+0.76 [+0.08, +1.43] (.023)","+0.47 [+0.18, +0.75] (.001)"
+Closed − open: reversible copies,"+0.01 [−0.04, +0.07] (.62)","+0.02 [−0.03, +0.08] (.38)","+0.01 [−0.08, +0.10] (.80)","−0.07 [−0.15, +0.01] (.11)"
+Closed − open: 2f band delayed,"−0.19 [−0.30, −0.08] (.002)","+0.12 [+0.00, +0.24] (.054)","+0.02 [−0.19, +0.23] (.85)","+0.04 [−0.14, +0.21] (.66)"
+Closed − open: 2f + 5 Hz band delayed,"+0.65 [+0.16, +1.13] (.007)","+0.95 [+0.38, +1.52] (< .0001)","+0.62 [+0.06, +1.17] (.029)","+0.20 [−0.11, +0.50] (.21)"
+"Uncorrected comparison, closed − open: EEG","−0.50 [−0.94, −0.05] (.033)","+0.75 [+0.40, +1.11] (.0001)","+0.67 [+0.33, +1.02] (.0002)","+0.41 [+0.14, +0.68] (.004)"
+"Uncorrected comparison, closed − open: copies","−0.36 [−0.80, +0.07] (.11)","+0.71 [+0.41, +1.00] (.0001)","+0.52 [+0.27, +0.78] (.0001)","+0.37 [+0.13, +0.62] (.003)"
+Excess removed with eyes closed: 2f band delayed,"97 % [87, 107]","90 % [79, 99]","91 % [76, 106]","92 % [71, 114]"
+Excess removed with eyes closed: 2f + 5 Hz delayed,22 %,10 %,18 %,37 %
+Excess removed with eyes closed: 2f − 5 Hz delayed,16 %,31 %,9 %,27 %
+"Excess removed with eyes closed: 2f + 5 Hz delayed, equal power",26 %,26 %,28 %,18 %
+"Excess removed with eyes closed: 2f − 5 Hz delayed, equal power",12 %,30 %,10 %,12 %
+Excess removed with eyes closed: all else above 13 Hz delayed,40 %,46 %,53 %,47 %
+Excess removed with eyes closed: 2f band inverted,49 %,51 %,60 %,57 %
+Excess removed with eyes open: 2f band delayed,"67 % [51, 80]","93 % [69, 118]","79 % [43, 116]",excess too small
+"Closed − open, median (share positive)",+0.19 (60 %),+0.18 (70 %),+0.24 (57 %),+0.44 (67 %)

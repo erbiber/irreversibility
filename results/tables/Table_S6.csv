@@ -1,0 +1,10 @@
+﻿Signal,OA,H,E,Half period,Full period,2f band displaced,Other >13 Hz displaced,All >13 Hz displaced,Below 13 Hz
+Alpha with a harmonic,−15.6,−14.5,−1.2,+14.2,−12.2,−0.9,−15.1,−1.0,−0.1
+Alpha and a separate 1:2-locked beta,−12.6,−11.7,−0.9,+11.2,−9.9,−1.0,−12.1,−0.9,−0.1
+"Two resonators, common input",−9.0,−8.1,−0.9,+10.1,−1.5,−1.5,−6.5,−0.9,+2.0
+"Alpha, reversible",+0.0,−0.1,+0.0,+0.1,+0.0,+0.0,−0.1,+0.0,+0.0
+Alpha and independent beta,+0.0,+0.0,+0.0,+0.1,−0.1,−0.1,+0.0,+0.0,+0.0
+Shot noise,−40.4,−16.4,−24.0,+1.5,+2.4,−3.6,−11.3,−1.7,−10.7
+Alpha and shot noise,−4.3,−1.0,−3.3,+0.8,+0.9,−1.1,−2.3,−0.3,−1.2
+Beta amplitude tied to alpha phase,−13.0,−2.8,−10.2,+1.7,+8.0,−2.5,−3.6,−4.2,−0.1
+Asymmetric 10 Hz bursts on reversible alpha,−2.9,−2.8,−0.1,+2.6,−1.9,−0.4,−2.5,−0.1,−0.1
