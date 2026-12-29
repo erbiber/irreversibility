@@ -1,0 +1,10 @@
+ANALYSES AFTER THE BLIND REVIEW OF v10. Written 28 Dec 2026, 22:50, before our own values; the reviewer's values for A-D (from his own pipeline) were known. Exploratory, uncorrected, all reported. ds007056 not touched.
+A Participant level, Oz (and Pz): share of recordings with negative OA that becomes positive after inversion of 2f, 2f+5, 2f-5; paired sign-flip test of the change (2f minus each control). All seven conditions.
+B H and E for the narrow 2f band. Inversion of alpha itself (f+-2 and f+-3 Hz): a pure f-2f coupling predicts no change. Also on the simulated alpha with harmonic (same filters), to see what the filter edges do.
+C Sweep of the inverted 4 Hz band, centre 2f-7 ... 2f+10 in 1 Hz steps; all seven conditions.
+D Local derivation Oz - mean(O1,O2), task data (no ocular correction, average response subtracted) and rest; with POz,O1,O2 where recorded. 2f inversion within the local derivations at rest and task.
+E Control bands scaled to the power of the 2f band, then inverted, task data (H).
+F P4-O2 and Oz with a 45 Hz upper edge (8 ms triples), eyes closed.
+Prediction of our account: A 2f share far above controls; C positive only near 2f; D unknown for the task data.
+
+CORRECTION (added after the run): the time "22:50" in the first line is wrong; the file was written at about 22:20 Istanbul time, before the run. Hash of the file before this correction: 8bdb958792e2e2e8595c041c949b19471da77b319167d18cee446e0b29ba0f8d.

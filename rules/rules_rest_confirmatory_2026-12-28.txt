@@ -1,0 +1,27 @@
+RULES, confirmatory test on ds004148 (Wang et al. 2022, 10.1038/s41597-022-01607-9), 28 Dec 2026.
+Written after downloading session 1 (60 participants, eyes open EO and eyes closed EC, 300 s each) and reading only headers, markers and
+the JSON sidecar. No signal value of this dataset has been read or computed in this project.
+Basis: exploratory findings in ds006018 and ds006777 (results/CARR_old.json).
+
+PREPARATION as for the adults of ds006018: EEG 500 Hz, original reference FCz. Channels with log-variance (1-30 Hz) > 4 robust SD from the
+median dropped (Fp1, Fp2 exempt); ICA (20 components, fastica, seed 42) fitted on zero-phase 1-30 Hz data at 125 Hz; components flagged by
+find_bads_eog against Fp1 or Fp2 removed; weights applied to the unfiltered data. Reference: mean of TP9 and TP10 (as the mastoids in
+ds006018). Linear detrend. Zero-phase FIR 0.1-30 Hz, decimated to 125 Hz. Mask 100 uV / 150 uV peak-to-peak in +-0.5 s; first and last
+20 s out (longer than half the filter, 16.5 s). A recording enters a test at an electrode if that electrode, TP9 and TP10 were not dropped
+and >= 100 s are good. No stimuli, so nothing is subtracted.
+
+MEASURES: carr.py, unchanged: O2; rise share (7-13 Hz cycles, reversal-corrected); shift = activity above 13 Hz delayed by 1 s against the rest;
+normalised bispectrum at (f, f), f = individual alpha peak: Im (rise-decay part) and K = 2 Re Im (odd in time, even in polarity).
+
+PLANNED PREDICTIONS at Oz, each tested in EC and EO, two-sided sign-flip (20,000, seed 20261228), Holm over the two states:
+ P1 O2 < 0.
+ P2 O2 shrinks towards 0 when the activity above 13 Hz is shifted by 1 s: O2(original, same samples) - O2(shifted) < 0. Report the share left.
+ P3 Im of the bispectrum < 0.
+ P4 Link without shared samples: Spearman correlation of O2 in one half with rise share in the other half, mean of the two directions, > 0
+    (permutation of participants, 20,000).
+ P5 K > 0.
+ P6 Direction of a recording from the sign of O2, sign learned in the two earlier datasets (negative): share correct > 50 % (exact binomial).
+ P7 State: O2 more negative in EC than in EO (paired sign-flip, single test); and the EC-EO difference shrinks after the shift (paired).
+"Confirmed" = predicted sign and Holm p < .05. All results are reported whatever they are.
+EXPLORATORY: Pz; other electrodes (topography); EC-EO contrasts of unsigned measures (Markov entropy production on ordinal patterns;
+squared lagged asymmetry of Pz, Fz, Oz) before and after the shift, with phase-randomised floors; alpha amplitude terciles.

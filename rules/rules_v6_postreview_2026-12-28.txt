@@ -1,0 +1,8 @@
+ANALYSES AFTER THE REVIEW OF v5, written 28 Dec 2026 evening. The reviewers' own values for items 1, 2 and 4 were known when this was written; items 1b, 2b, 5 were not. Exploratory. All results are reported.
+1 Narrow bands with 1 Hz transitions, half-width 2 Hz: 2f, 2f+5, 2f-5. OA at Oz after inversion and after a 1 s delay, and after a 1 s delay of all activity > 13 Hz except the 2f band. All seven conditions. These replace the wide bands in Table 1; the wide-band values stay in the supplement.
+1b Same bands: H at equal power, amplitude correlation with alpha, topography (R1, R2).
+2 Ordinal transition measure corrected: P(i->j) against P(mirror j -> mirror i). Three-sample patterns, 8 ms spacing. Check on reversible AR signals of 3 lengths. R1 and R2, Oz and Pz, closed - open, minus phase-randomised copies (5 copies each).
+2b Does the corrected measure depend on the 2f band? Same measure after the 2f band (item 1) is delayed 1 s. Prediction if alpha harmonics drive it: smaller with eyes closed.
+3 Alpha polarity: OA with the POz-O1-O2 reference in four bins of phase difference; inverted against not inverted (permutation).
+4 Delay curve at 3 and 4 periods.
+5 Simulation: reversible alpha plus asymmetric 10 Hz wave packets, added to Table S4.

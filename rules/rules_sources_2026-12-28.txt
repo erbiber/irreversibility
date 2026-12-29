@@ -1,0 +1,38 @@
+SOURCES OF THE UNEXPLAINED RESULTS (E1 v6). Written 28 Dec 2026, 20:20, before any value below was computed. Exploratory: all results reported, uncorrected p, sign-flip/permutation 20,000.
+Data: cached rest files R1 (ds004148), R2 (ds005385); same chain and mask as v6. ds007056 not touched.
+U1 Positive OA at Oz, eyes open, R1 (+0.40; R2 -0.45).
+ a Exact split of the third moment of first differences by frequency triple (f1+f2=f3; slow 0.5-6.5, alpha 7-13, beta 13.5-32 Hz). alpha+alpha->beta = alpha harmonic; alpha+beta->beta = higher harmonics or alpha-phase beta; slow+beta->beta and slow+alpha->alpha = fast power tied to slope of slow waves (eye movement, lambda, evoked, artefact).
+ b Muscle: 55-95 Hz power. If muscle: OA rises over within-recording terciles of muscle power in R1 open, and correlates with it across people; larger at T7/T8 than Oz.
+ c Eye movement / lambda: saccade-like steps in F7-F8 (raw). If source: OA larger 0-400 ms after steps than elsewhere.
+ d Preprocessing: OA without our ICA (both datasets).
+ e Topography of OA, mastoid and average reference.
+ f Constant biphase rotation between datasets (amplifier filter): if this is the source, biphase R1 minus R2 is the same in all derivations and states.
+U2 P4-O2, eyes closed, opposite signs (R1 -1.07, R2 +0.64).
+ a Exact split of <(dP4-dO2)^3> = P4^3 -3 P4^2 O2 +3 P4 O2^2 -O2^3 (mastoid signals).
+ b Alpha amplitude ratio P4/O2 and phase difference; does the dataset difference in OA survive adjustment? Same for mirror derivation P3-O1.
+U3 State difference of ordinal entropy production robust only at Pz: does the residual after the 2f delay (non-alpha part, eyes open) account for Oz in R1? Rank tests on excess.
+A source is called "supported" only if its prediction holds; otherwise "not supported" or "undecided".
+
+ADDENDUM B (28 Dec, after results of the part above; before any value below).
+B1 Where in the alpha+beta->beta region is the R1-open contribution? Map in units of individual alpha f. Peak at (f,2f)->3f = third-harmonic coupling of alpha; a peak at fixed Hz independent of f = external or separate rhythm; diffuse = broadband (muscle-like).
+B2 Interventions on R1/R2 open and closed, Oz: invert 3f band (half-width 2, transitions 1 Hz); controls at 3f+/-4 where <30 Hz; all >2f+2.5 delayed 1 s. If third-harmonic coupling is the source, OA in R1 open falls to <=0 when the 3f band is inverted or delayed.
+B3 High-frequency power at Oz: spectrum 20-100 Hz (lines or broadband), partial correlation with OA given alpha power; OA in the half of R1 with the least high-frequency power.
+B4 P4-O2 intervention: multiply P4 (or P3) in every recording by one constant that gives its dataset the mean amplitude ratio of the other dataset. If the ratio is the source, the signs swap or the dataset difference disappears.
+
+ADDENDUM C (after A and B; before any value below).
+C1 Scalp distribution of 55-95 Hz power, R1 and R2 open and closed (average reference). Muscle predicts a rim maximum (T7/T8, P7/P8, O1/Oz/O2) over midline (Cz, Pz). Also the OA(Oz)~fast power correlation for each channel's fast power.
+C2 |OA| closed vs open at Oz and Pz minus mean |OA| of 20 phase-randomised copies per recording (Wilcoxon). If the state difference at Oz was hidden only by the squared, heavy-tailed scale, the excess of |OA| is larger with eyes closed in both datasets.
+
+ADDENDUM D (recursive check; before any value below).
+D1 Independent code from the RAW files (own filters: Hamming-windowed sinc via scipy, own mask, own OA, no ICA in R1 open; ICA-free in all): Oz open OA; 55-95 Hz power by channel; median split; fast delay; P4-O2 and P3-O1 with own amplitude ratio and gain swap; |OA| against copies. Agreement expected in sign and significance, values may differ slightly without ICA.
+D2 Independent additive fast noise that is reversible cannot give a non-zero OA. If muscle is the source it must act as asymmetric pulses (shot noise), which couple all bands. Prediction: in R1 open the 20-95 Hz signal at Oz has a non-zero skewness of first differences that correlates across people with OA of the 0.1-30 Hz signal; not (or less) in R2. If not: muscle as pulses not supported, and the source is called "fast activity" only.
+D3 Split-half: fast power in one half of the recording against OA in the other (R1 open).
+D4 Robustness of the median split to the band used (35-45, 55-95, 105-145 Hz) and to alpha power.
+
+ADDENDUM E (after blind review of v7 by the theory reviewer; his gaps at equal ratio, 0.99/0.87/0.83/0.56, computed from our table, were known).
+E1 P4-O2, P3-O1: dataset difference in OA (R1-R2) as recorded and with every recording set to the same ratio (0.8, 1.0, 1.25), bootstrap CI; share of the difference accounted for. Same after setting equal ratio and comparing with OA of the two electrodes.
+E2 R1 open: individual level. Split-half correlation of OA after the 2f delay; spread (SD) of OA before/after 2f delay and fast delay; relation OA~Im b.
+E3 R1-R2 difference in OA eyes open in participants matched on fast power.
+E4 |OA| states after 2f delay.
+
+ADDENDUM F (after the data reviewer of v7; his values known). F1 partial Spearman OA~fast amplitude (R1, R2 open) given alpha, given 20-30 Hz amplitude. F2 closed-open difference of |OA| excess regressed on the change in log alpha amplitude. F3 signed square root of the entropy excess, closed vs open. F4 permutation of the P4/O2 ratios among recordings: expected rho from subtraction alone. F5 rho of OA with phase difference; with the OA difference of the two electrodes. F6 band contrasts at Pz R2. All reported.

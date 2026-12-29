@@ -1,0 +1,5 @@
+DELAY CURVE, 28 Dec 2026. Post hoc control for the shift test, written before computing it. Exploratory in status.
+Question: does the 1 s delay remove OA because the wave shape is broken, or because any relation between bands (e.g. shared amplitude) is broken?
+Method: activity >13 Hz delayed by m harmonic periods, m/(2f), f = individual alpha peak; m = 0 ... 4 in steps of 1/8, and 1 s. OA on samples good at both times.
+Prediction if a harmonic phase-locked to alpha carries OA: opposite sign at m = 0.5 and same sign again at m = 1. Shared amplitude alone predicts a curve without sign change.
+Tests: OA(0.5) against 0 and OA(1) against 0, sign-flip, in each group/state with the sign of OA(0) as reference. Also split at 11, 15 and 16 Hz with 1 s delay.

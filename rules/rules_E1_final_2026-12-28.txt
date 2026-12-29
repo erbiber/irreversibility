@@ -1,0 +1,112 @@
+RULES, final E1 analyses (action-plan steps C2, D, E, F), 28 Dec 2026. Written before any value below is computed on EEG.
+
+SELF-CHECK OF THE FILTER-BATTERY NOTE (28 Dec), two reasoning errors to repair here
+ a. "The data-made part exceeds the IAAFT surrogates" is not what was tested. The IAAFT contrast was naive A minus
+    surrogate A. S on EEG (-0.00263) is larger than the surrogate value (-0.00156), so A - surrogate can itself contain
+    filter-made signal. Only Dh speaks to data-made asymmetry. The wording is withdrawn.
+ b. A causal analogue filter in the amplifier acts BEFORE recording, so in EEG its effect falls into Dh, not S. The
+    synthetic HW chains put it inside F and could not show this. Tested below (C2-hw).
+
+DATA AND PREPARATION (identical for both time directions; every step before the chain is a spatial matrix or a mask)
+ ds006018: ICA fitted on the zero-phase 0.1-30 Hz data exactly as in the A2X pipeline (20 components, fastica, seed 42,
+   EOG channels by find_bads_eog); the unmixing is applied to the RAW unfiltered data. Pz, Cz, Fz minus mean(LM, RM).
+   Whole recording, linearly detrended, 500 Hz. Stimulus and response samples from the E1b125 files.
+ ds006777: TD (primary) and SIBLING (replication). 64 scalp channels; channels whose log-variance (1-30 Hz) is > 4 robust
+   SD from the median are dropped; average reference over the rest; ICA (20 components, fastica, seed 42) fitted on
+   zero-phase 1-30 Hz data at 128 Hz; components removed if find_bads_eog flags them against Fp1 or Fp2 (default
+   threshold); applied to the RAW unfiltered 512 Hz data. Fz, Cz, Pz, Oz kept. A dropped Cz or Pz excludes that subject
+   from tests on that channel. BioSemi is DC-coupled with a digital decimation filter.
+ Good-sample mask, from the ZERO-PHASE chain so that it is the same in both directions: |y| <= 100 uV and peak-to-peak
+   within +-0.5 s <= 150 uV on the channel analysed (ds006777: 150 / 200 uV, children, as in E1c); first and last 40 s out.
+ Subject included if >= 120 s good data (C2, D, E1) or as stated.
+
+C2. DATA-MADE ODD SIGNAL AFTER CLEANING
+ Conditions: clean = after ICA; resid = clean minus fitted stimulus and response kernels (types separate; stimulus lags
+   0-1.2 s [ds006018] or 0-1.5 s [ds006777], response lags -0.3..0.8 s; ridge 0.1 x number of events; fitted on the
+   zero-phase 0.1-30 Hz signal at 125/128 Hz, interpolated and subtracted from the raw signal before the chain).
+ Chain MP; A, B, S = (A+B)/2, Dh = (A-B)/2. Statistic O2 (primary; triples wholly inside the mask).
+ Primary: Dh(resid), Pz: ds006018; ds006777 TD. Holm over the two. Replication: siblings. Secondary: ZP chain; skewness of
+   differences; O2 on triples spaced 2, 4, 8 samples; channel Cz.
+ Decision "present" if Holm p < .05; "absent" is not claimed.
+ C2-hw. Synthetic: reversible non-Gaussian input -> HW2/HW5 -> recorded; then Dh under MP and ZP. EEG: x -> one extra HW5
+   pass -> change in Dh(resid). Rule: if the change is > 25 % of |Dh| in either, the hardware contribution is reported as a
+   live rival; else as bounded.
+
+D. DIRECTION NEEDS A LABEL: orientation decoding. Task: a recording is given forward or reversed; say which.
+ Zero-phase chain (cannot create an odd signal), clean signal, Pz.
+ D1 even measures (ordinal EP, permutation entropy, past-future MI): fwd = rev values, so accuracy is 0.5 by identity.
+ D2 unlabelled odd: sign of O2(resid), the reference sign learned from the OTHER subjects (leave-one-out).
+ D3 labelled odd: J = mean over 0..0.5 s of ERP^2 minus mean over -0.5..0 s of ERP^2, ERP = average around stimulus onsets,
+   mean over -0.5..0.5 s removed. J is odd under reversal about the onset. Sign fixed in advance: J > 0 = forward (the
+   response follows its cause: the retarded boundary condition). No training.
+ D4 control: onsets circularly shifted at random (200 shifts per subject): expected accuracy 0.5.
+ Report accuracy with exact binomial 95% CI for both datasets (ds006777 TD). Primary: D3 accuracy > D2 accuracy (McNemar
+   exact, two-sided) and D4 CI of the mean containing 0.5. Curve: D3 against number of onsets used (5, 10, 20, 50, 100,
+   200; 100 random subsets each).
+
+E. CLOSURE ARM (predictive information)
+ Theory, checked in the pre-check: (i) univariate linear forward and backward prediction errors are equal for any stationary
+   process; (ii) for a stationary multivariate process ln det of the one-step error covariance is equal forward and backward
+   (Kolmogorov-Szego), single-channel errors need not be. So linear prediction is blind to direction unless channels are
+   read one by one, or the predictor is nonlinear, or an external label breaks stationarity.
+ E1 continuous, resid, zero-phase, 62.5/64 Hz: Dq = ln MSE_fwd - ln MSE_bwd, quadratic predictor (8 lags, all squares and
+   cross-products, ridge 1e-3 x N, 5 contiguous folds, z-scored, clipped at +-5 SD). Dlin = same, linear. Dch = same,
+   linear with the lags of Pz, Cz, Fz, target Pz. Sign-flip per dataset; Holm over Dq and Dch.
+ E2 trial level, clean, zero-phase. Early 0-150 ms (5 bins of 30 ms), late 300-600 ms (5 bins of 60 ms), Pz. Per-type mean
+   removed. MI(early; late): Gaussian, minus the mean of 200 trial shuffles. R2f = cross-validated (10-fold) R2 of late from
+   early (linear, mean over bins), R2b = early from late, Dt = R2f - R2b.
+   Anchors: stimulus onsets; and background anchors in ds006777: a random time with the last onset >= 1.2 s before and the
+   next onset >= 0.6 s after (needs an interval >= 1.8 s), one per eligible interval; onsets subsampled to the same number
+   (20 draws averaged). This replaces the withdrawn comparison 0.72 vs 0.74. Stimulus set for this comparison: ds006777 only.
+   Tests: (e) R2f(stimulus) - R2f(background), sign-flip, and TOST at +-0.05; (f) Dt at background and at stimuli, sign-flip;
+   (g) MI identical when the trial matrix is reversed (identity).
+
+F. E1c-2: activity locked to the ACTUAL next onset? ds006777, unpredictable intervals.
+ Improved estimator, because a hazard ramp that resets at the next onset is not linear in fixed-lag kernels: SURVIVAL-MATCHED
+   contrast. For each interval between onsets, use only samples after 0.67 s and before the next onset. y(i, tau) minus that
+   interval's mean over 0.47-0.67 s = alpha(tau, type of the last stimulus) + sum over lag bins beta(l) x 1[time to the next
+   onset in bin l]; bins of 100 ms from -0.5 to 0 s; reference = more than 0.5 s to the next onset. Everything compared has
+   the same elapsed time since the last stimulus, so expectation built from the past cancels. 64 Hz, OLS per subject.
+ Signal: clean, CAUSAL chain MP (so no response can leak backwards). Intervals > 3.3 s dropped (breaks). Interval used only if
+   all its samples are good. Inclusion: >= 150 usable intervals.
+ Outcome b = mean of the 5 beta (uV), Cz primary, Pz secondary. TD primary, siblings replication, pooled reported.
+ Margin +-1.0 uV (a CNV-like ramp 0 -> 2 uV has b = 1). Planting before the test is read: adding that ramp must give b
+   raised by 0.9-1.1 and a sign-flip p < .05 on planted data; otherwise not judged.
+ "Equivalent" if TOST p < .05 at +-1 uV; "present" if sign-flip p < .05; both can hold (then: present but below 1 uV);
+   otherwise undecided. Lag-wise max-|t| sign-flip test as a sensitivity check.
+ This is a test of a prediction that ordinary causality shares; it is reported as consistent or not with Lemma 1, never as
+ support for v6 over ordinary causality.
+
+STATISTICS: sign-flip 20,000, seed 20261228, two-sided. Synthetic pre-check for every step before EEG. Separate code reproduces
+the primary outcomes. Blind review before any claim. ds007056 stays closed.
+
+AMENDMENT 1 (28 Dec, before any EEG value). ds006018 has no Cz channel (online reference). Its channel set is Fz, Pz, Oz.
+Dch in ds006018 therefore uses the lags of Pz, Fz, Oz; in ds006777 Pz, Fz, Oz too, for the same test in both datasets.
+Dchannel Cz secondary in C2 applies to ds006777 only.
+PRE-CHECK OUTCOME (results/FIN_precheck.json, before any EEG value): hardware filter before recording: Dh of a reversible
+non-Gaussian input |t| <= 2.3, size <= 0.0012 while S = 0.082 (MP). Linear univariate prediction: |t| <= 1.7 in all four
+processes, including shot noise and a driven VAR. Quadratic: sees shot noise (t 8.5). Cross-channel: sees the driven VAR
+(t -282). Reversible inputs: |t| <= 2.2. Survival contrast: evoked only +0.06 uV (t 0.2); past-built ramp that resets
++0.06 (identical, absorbed); planted 1 uV recovered as +1.05 (t 3.9). Trial-level Dt on a stationary Gaussian +0.002 (t 1.3).
+
+ADDENDUM 2 (28 Dec, POST HOC, after the group results; exploratory except where it repairs an error)
+a. DESIGN ERROR in E2: Dt = R2(late|early) - R2(early|late) with windows of UNEQUAL length (150 and 300 ms) is not zero for a
+   stationary reversible process, because reversal does not map that window pair onto itself. The pre-check passed only
+   because one spectrum was tried. The Dt values with unequal windows are void as evidence of direction. Repair: equal
+   windows 0-150 and 450-600 ms (5 bins each); a synthetic check over several spectra; Dt recomputed for stimulus and
+   background anchors. R2f, R2b, MI and the stimulus-minus-background contrasts are not affected by this error.
+b. Exploratory origin check of the data-made O2 (zero-phase): all kept channels; and low-pass 13 Hz instead of 30 Hz.
+c. D2 with the sign learned in the OTHER dataset.
+
+ADDENDUM 3 (28 Dec, after two blind reviews; written before the values below). Check each criticism, then rescue tests.
+R1 O2 also flips with polarity (both reviewers). Check: O2(-x) = -O2(x). Rescue: a statistic odd in time and EVEN in polarity,
+   Q(tau) = mean[x(t)^3 x(t+tau) - x(t) x(t+tau)^3] on the zero-phase residual, z-scored on good samples, clipped at +-5.
+   tau = 16, 32, 64 ms, Holm over the three; channel Pz (Oz second); all three groups. Decoding as in D2 with Q(32 ms).
+R2 S and Dh are not shares (reviewer A). Check: 10 + 20 Hz wave, phases 0..2pi, through chain MP. If S/A varies widely or
+   changes sign, percentages are withdrawn and the zero-phase value leads.
+R3 Early-to-late predictability is slow autocorrelation (reviewer A). Check: matched R2 after 1 Hz high-pass (zero-phase),
+   and on phase-randomised surrogates of the background-plus-stimulus signal.
+R4 Survival contrast misses slow build-ups. Check: gain for ramps of 0.5, 1, 1.5, 2 s ending at the next onset, planted
+   after the filter.
+R5 Waveform shape: cycle-by-cycle rise share (rise time / period, 7-13 Hz cycles located on the narrow band, extrema on
+   the 0.1-30 Hz zero-phase signal) minus 0.5 at Pz and Oz; sign-flip; Spearman correlation with O2 across subjects.

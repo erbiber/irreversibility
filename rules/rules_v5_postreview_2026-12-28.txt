@@ -1,0 +1,10 @@
+POST-REVIEW ANALYSES for v5, written 28 Dec 2026 before computing them. All exploratory. Every result is reported.
+1 Low-pass 25, 30, 35, 40, 45 Hz: OA at Oz (mastoids), 250 Hz signals compared at an 8 ms spacing. R1, R2, both states.
+2 References WITH ICA in both datasets (bug: rest_ref.py used raw R1 data without ICA): mastoid, average, Cz, T7/T8, and three local ones:
+  POz-O1-O2; POz; Pz-PO7-PO8. OA, H, Re b, Im b, K at the mastoid alpha peak. Correlation of each derivation with the mastoid one.
+3 P4-O2 derivation (lead of Ehlers et al. 1998) in both datasets, eyes closed: OA and skewness of differences. Their report: positive skewness.
+4 Equal-width, equal-power control band (2f+5 +-2.5 Hz scaled to the power of 2f +-2.5): H for each band.
+5 Harmonic or separate 1:2-locked beta? (a) within-recording correlation of alpha and 2f amplitude (2 s windows), against 2f+5; (b) similarity
+  of alpha and 2f topographies. Neither can prove a harmonic; both must hold if it is one.
+6 Simulations: add entrained beta and common-shot resonators; add band displacement and the delay curve to Table S4.
+7 Exact additive split of the skewness of differences (slow3, 3 slow2 fast, 3 slow fast2, fast3) at 13 Hz.

@@ -1,0 +1,27 @@
+RULES, third resting sample (R3) and robustness analyses after an external evaluation of v15. Written 29 Dec 2026 BEFORE any EEG file of
+the R3 participants was downloaded. No signal value of these participants has been read in this project.
+SAMPLE R3: the 82 participants of ds005385 who met the same criteria as R2 (session 1, acq-pre, age <= 35, no late trigger) and were not among
+the first 100 by ID. The rule of R2 was "not extended whatever the result": the R2 results stay as they are; R3 is a separate sample and is
+not pooled with R2 for any primary test. It comes from the same study, laboratory and protocol as R2, so it is new people, not a new laboratory.
+PIPELINE: exactly the code of R2 (ext5, v5a, v6a, v6c, rest2_run, delay2; repository commit 624f477), nothing changed; mastoid reference; >= 90 s.
+PRIMARY, Oz, eyes closed unless stated, two-sided sign-flip test (20,000, seed 20261228), Holm over the EIGHT. Held = predicted sign and Holm p < .05:
+ 1 OA < 0.
+ 2 OA after inversion of the 2f band (half-width 2 Hz) > 0.
+ 3 OA after inversion of 2f is larger than after inversion of 2f+5 AND of 2f-5 Hz (the larger of the two p values).
+ 4 Displacing the 2f band by 1 s makes OA less negative than displacing 2f+5 AND 2f-5 (the larger p).
+ 5 Displacing the 2f band lowers ordinal entropy production (mirror-corrected) more than displacing 2f+5 AND 2f-5 (the larger p).
+ 6 Observed delay curves correlate with the bispectrum prediction of the same person better than with that of other persons (5000 permutations,
+   seed 1; one-sided p as in the paper).
+ 7 OA with the mean of POz, O1, O2 as reference > 0 (mask of the mastoid derivation).
+ 8 OA closed minus open < 0 (pairs).
+SECONDARY (uncorrected): size of all values of Table 2 in both states; share of the entropy excess removed; other references; eyes-open OA; 
+entropy production closed minus open at Oz and Pz; P4-O2 (sign open: negative in R1, positive in R2); all 182 together, labelled as pooled.
+All are reported whatever they are.
+ROBUSTNESS OF THE EXISTING RESULTS (no prediction; every result reported):
+ a BCa bootstrap 95 % intervals (10,000 resamples of participants) for the means of Table 2 and for entropy excess and share removed; medians;
+   20 % trimmed means; means without the 5 % of recordings with the largest absolute values; standardised effect (mean / SD).
+ b Entropy floor with 100 instead of 5 phase-randomised copies (R1, R2, both states, Oz and Pz): Monte Carlo error per recording, and the group results again.
+ c Split half: bispectrum of one half predicts the delay curve of the other half.
+ d R2 (and R3): included against excluded recordings: age, sex, OA with average reference; state difference with average reference.
+ e Holm over wider families: R1 over all 12 tests (6 predictions x 2 states); Table 2 interventions over all groups.
+ f Children: worst case for family relations: inference with the standard error multiplied by sqrt(2) (every child paired with an identical one).

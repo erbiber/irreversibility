@@ -1,0 +1,19 @@
+RULES, second confirmatory test, ds005385 (Dortmund Vital Study, OpenNeuro v1.0.3), 28 Dec 2026.
+Written after reading README, sidecars, participants.tsv and EDF headers only. No signal value of this dataset has been read in this project.
+Reason: in ds004148 OA at Oz was negative with eyes closed (EC) and positive with eyes open (EO); there the state was confounded with
+eye-component removal by the original authors. Here the files are raw. Same session, same people; EC always recorded before EO.
+SAMPLE: session 1, acq-pre, age <= 35, no late trigger; the first 100 participants by ID (69 women; 20-35 y). Not extended whatever the result.
+PREPARATION: as ds004148 (log-variance channel rule, 20-component ICA, Fp1/Fp2 components removed, TP9/TP10 reference, detrend, zero-phase
+0.1-30 Hz, decimation 1000 -> 125 Hz, mask 100/150 uV, 20 s edges). Recordings are 3 min, so >= 90 s good data are required (not 100).
+Excluded as mis-scaled if the median absolute 1-30 Hz amplitude at Oz is outside 0.5-50 uV. Pairs need both states.
+MEASURES at Oz: OA; flip control: activity > 13 Hz multiplied by -1; odd part H = (OA - OA_flip)/2 (what follows the sign of the faster
+activity, as a harmonic locked to alpha does), even part E = (OA + OA_flip)/2; shift by 1 s; Im b and K at the alpha peak.
+PRIMARY (two-sided sign-flip 20,000, seed 20261228; Holm over the three):
+ A. H < 0 with eyes closed (alpha-shape asymmetry).
+ B. OA with eyes closed minus OA with eyes open < 0 (state effect).
+ C. OA > 0 with eyes open (sign reversal of the group mean at Oz).
+"Confirmed" = predicted sign and Holm p < .05. If C fails while B holds, the paper says that state changes the asymmetry but that a reversed
+sign was not reproduced.
+SECONDARY (uncorrected, labelled so): OA < 0 EC; E > 0 EO; H EO; shift residuals with 95 % CI; Im b < 0 and K > 0 EC; learned sign (negative) and
+sign of K (positive) as orientation rules in each state; terciles of alpha amplitude; Pz; five references (mastoid, average, Cz, T7/T8, local POz-O1-O2).
+All are reported whatever they are.
