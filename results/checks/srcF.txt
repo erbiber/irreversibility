@@ -1,0 +1,12 @@
+F1 R1 fast|alpha 0.50 0.0000; fast|beta 0.09 0.5020; beta|fast 0.13 0.3250; beta 0.53 0.00001 rho fast,beta 0.94
+F1 R2 fast|alpha 0.18 0.1327; fast|beta 0.33 0.0051; beta|fast -0.28 0.0211; beta -0.01 0.95380 rho fast,beta 0.80
+F2 Oz R1 diff 0.50 rho 0.26 at equal alpha 0.05 [-0.25376247  0.36055995] p 0.733 slope p 0.0157 mean dalpha 0.52
+F3 R1 Oz 0.0679
+F3 R1 Pz 0.0494
+F6 R1 2f minus upper band, change in state diff -0.83e-3 p 0.000
+F2 Oz R2 diff 0.51 rho 0.33 at equal alpha -0.14 [-0.60201645  0.31231936] p 0.535 slope p 0.0025 mean dalpha 0.56
+F3 R2 Oz 0.2434
+F3 R2 Pz 0.0010
+F6 R2 2f minus upper band, change in state diff -0.16e-3 p 0.361
+F4 R1 obs -0.47 perm med -0.31 [-0.52, -0.09] F5 phase [0.059 0.655] OA diff [0.6222 0.    ]
+F4 R2 obs -0.51 perm med -0.35 [-0.53, -0.15] F5 phase [0.045 0.713] OA diff [0.5645 0.    ]
