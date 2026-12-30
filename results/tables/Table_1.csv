@@ -1,0 +1,10 @@
+﻿Study,Data,Measure,Within or between channels,Behaviour under reversal,What it can support
+Lynn et al. (2021),fMRI,Entropy production from transitions between states,Joint (all regions),Even,Degree
+Deco et al. (2022),"Primate electrocorticography, fMRI",Squared difference of forward and reversed lagged correlations (log-transformed),Between,Even,Degree
+Zanin et al. (2020),EEG,Two-sided test of mirror pairs of ordinal patterns,Within,Even,Degree
+Schindler et al. (2016),Intracranial EEG,Difference between distributions of in- and outgoing connections in a directed visibility graph,Within,Even as a test of difference,Degree
+Deco et al. (2023),fMRI,Accuracy of a classifier trained on forward and reversed data,"Both (all regions jointly, networks, single regions)",External reference (labels),Orientation of the trained kind of data; degree through accuracy
+Ehlers et al. (1998),EEG,Skewness of successive differences,Within,Odd; also odd in polarity,Sign of rise–decay asymmetry in a given derivation; orientation only with an external reference
+Núñez et al. (2026),Intracranial EEG,Skewness of the derivative,Within,Odd; also odd in polarity,As for Ehlers et al.
+Núñez et al. (2026),Intracranial EEG,Squared difference of forward and reversed lagged correlations (log-transformed),Between,Even,Degree
+Bhandari (2026),Multivariate series (asset returns),Circulation: magnitude and signed entries,Between,"Magnitude even, entries odd","Degree; signed lead–lag, a condition for direction of influence"
