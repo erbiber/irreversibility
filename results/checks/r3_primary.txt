@@ -1,0 +1,92 @@
+===== R3
+1 OA                             -1.37 p 0.00005 n 64
+2 2f inverted                    +0.80 p 0.00005 n 64
+3 2f inv - up,dn                 ['+1.963 p 0.00005', '+1.565 p 0.00005']
+4 2f delayed - up,dn             ['+0.897 p 0.00005', '+0.785 p 0.00005']
+5 EP: d_2f - d_up,d_dn           ['-0.128 p 0.00020', '-0.105 p 0.00050']
+6 delay curve r 0.860 others 0.536 p 0.0002 n 64; mean curve r 0.988
+7 OA local POz-O1-O2             +0.80 p 0.00245 n 59
+8 closed - open                  -0.96 p 0.00005 n 60
+Holm ['0.0004', '0.0004', '0.0004', '0.0004', '0.0010', '0.0006', '0.0024', '0.0004'] HELD 8 of 8
+-- secondary
+closed oa -1.37 [-1.78,-0.97] p 0.00005 n 64
+closed i_2f +0.80 [+0.48,+1.12] p 0.00005 n 64
+closed i_up -1.16 [-1.49,-0.84] p 0.00005 n 64
+closed i_dn -0.76 [-1.09,-0.44] p 0.00005 n 64
+closed d_2f -0.31 [-0.46,-0.16] p 0.00040 n 64
+closed d_up -1.21 [-1.59,-0.82] p 0.00005 n 64
+closed d_dn -1.10 [-1.44,-0.75] p 0.00005 n 64
+closed d_other -0.97 [-1.29,-0.65] p 0.00005 n 64
+open oa -0.38 [-0.63,-0.13] p 0.00280 n 62
+open i_2f +0.13 [-0.00,+0.27] p 0.05285 n 62
+open i_up -0.31 [-0.48,-0.13] p 0.00025 n 62
+open i_dn -0.28 [-0.45,-0.11] p 0.00040 n 62
+open d_2f -0.11 [-0.26,+0.04] p 0.14384 n 62
+open d_up -0.39 [-0.60,-0.18] p 0.00040 n 62
+open d_dn -0.32 [-0.52,-0.12] p 0.00155 n 62
+open d_other -0.36 [-0.54,-0.19] p 0.00005 n 62
+Oz excess mean 1.718 median 0.593 e-3 removed % {'d_2f': 90, 'd_up': 16, 'd_dn': 29, 'd_other': 47, 'inv': 54} n 64
+Oz EP closed-open 1.188 p 0.0033 n 60
+Pz excess mean 0.743 median 0.309 e-3 removed % {'d_2f': 87, 'd_up': 30, 'd_dn': 24, 'd_other': 39, 'inv': 44} n 67
+Pz EP closed-open 0.561 p 0.0006 n 64
+eyesclosed mastoids -1.37 p 0.0000 n 64
+eyesclosed average -1.63 p 0.0000 n 64
+eyesclosed Cz -1.24 p 0.0000 n 56
+eyesclosed T7T8 -1.46 p 0.0000 n 61
+eyesclosed localA +0.80 p 0.0024 n 59
+eyesclosed POz +0.54 p 0.0155 n 60
+eyesclosed localB -0.12 p 0.5704 n 63
+eyesopen mastoids -0.38 p 0.0028 n 62
+eyesopen average -0.56 p 0.0001 n 62
+eyesopen Cz -0.41 p 0.0000 n 56
+eyesopen T7T8 -0.42 p 0.0030 n 59
+eyesopen localA +0.30 p 0.0127 n 56
+eyesopen POz +0.39 p 0.0006 n 58
+eyesopen localB -0.00 p 0.9843 n 60
+P4-O2 +0.27 p 0.2885 n 63
+===== R2 (for comparison)
+1 OA                             -1.15 p 0.00005 n 73
+2 2f inverted                    +0.67 p 0.00005 n 73
+3 2f inv - up,dn                 ['+1.569 p 0.00005', '+1.260 p 0.00005']
+4 2f delayed - up,dn             ['+0.739 p 0.00005', '+0.610 p 0.00020']
+5 EP: d_2f - d_up,d_dn           ['-0.102 p 0.00025', '-0.107 p 0.00005']
+6 delay curve r 0.830 others 0.463 p 0.0002 n 73; mean curve r 0.985
+7 OA local POz-O1-O2             +0.75 p 0.00005 n 67
+8 closed - open                  -0.67 p 0.00095 n 65
+Holm ['0.0004', '0.0004', '0.0004', '0.0008', '0.0008', '0.0008', '0.0004', '0.0009'] HELD 8 of 8
+-- secondary
+closed oa -1.15 [-1.54,-0.76] p 0.00005 n 73
+closed i_2f +0.67 [+0.40,+0.94] p 0.00005 n 73
+closed i_up -0.90 [-1.23,-0.56] p 0.00005 n 73
+closed i_dn -0.59 [-0.88,-0.29] p 0.00015 n 73
+closed d_2f -0.28 [-0.41,-0.14] p 0.00015 n 73
+closed d_up -1.01 [-1.36,-0.67] p 0.00005 n 73
+closed d_dn -0.89 [-1.23,-0.54] p 0.00005 n 73
+closed d_other -0.81 [-1.10,-0.53] p 0.00005 n 73
+open oa -0.45 [-0.67,-0.23] p 0.00025 n 70
+open i_2f +0.17 [+0.01,+0.33] p 0.03605 n 70
+open i_up -0.36 [-0.56,-0.16] p 0.00050 n 70
+open i_dn -0.44 [-0.62,-0.25] p 0.00005 n 70
+open d_2f -0.10 [-0.25,+0.04] p 0.17849 n 70
+open d_up -0.35 [-0.56,-0.13] p 0.00240 n 70
+open d_dn -0.55 [-0.74,-0.37] p 0.00005 n 70
+open d_other -0.55 [-0.73,-0.37] p 0.00005 n 70
+Oz excess mean 1.399 median 0.319 e-3 removed % {'d_2f': 93, 'd_up': 21, 'd_dn': 17, 'd_other': 52, 'inv': 62} n 73
+Oz EP closed-open 0.757 p 0.0232 n 65
+Pz excess mean 0.702 median 0.347 e-3 removed % {'d_2f': 89, 'd_up': 37, 'd_dn': 27, 'd_other': 50, 'inv': 50} n 77
+Pz EP closed-open 0.469 p 0.0012 n 70
+eyesclosed mastoids -1.15 p 0.0000 n 73
+eyesclosed average -1.48 p 0.0000 n 73
+eyesclosed Cz -1.33 p 0.0000 n 66
+eyesclosed T7T8 -1.29 p 0.0000 n 68
+eyesclosed localA +0.75 p 0.0000 n 67
+eyesclosed POz +0.23 p 0.1665 n 69
+eyesclosed localB -0.18 p 0.2838 n 70
+eyesopen mastoids -0.45 p 0.0002 n 70
+eyesopen average -0.57 p 0.0001 n 70
+eyesopen Cz -0.41 p 0.0004 n 62
+eyesopen T7T8 -0.46 p 0.0003 n 66
+eyesopen localA +0.23 p 0.0146 n 64
+eyesopen POz +0.32 p 0.0001 n 67
+eyesopen localB -0.19 p 0.1470 n 68
+P4-O2 +0.64 p 0.0007 n 69
